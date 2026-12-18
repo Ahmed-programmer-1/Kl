@@ -3,7 +3,7 @@ registerCourse("AAA1", {
     "antiPopupAll": true,
     "antiPopupLevel": 30
   },
-  "img": "https://raw.githubusercontent.com/Ahmed-programmer-1/Kl/main/images/AAA1-1797594004306.webp",
+  "img": "https://raw.githubusercontent.com/Ahmed-programmer-1/Kl/main/images/AAA1-1797594186535.webp",
   "name": "اللغة العربية  — الجزء الأول",
   "description": "كل حلقات الجزء الأول مرتبة بالترتيب.",
   "category": "نحو",
