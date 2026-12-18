@@ -1367,11 +1367,8 @@ const HakimPlayer = (() => {
     const host = document.getElementById('courseRatingHost');
     if (!host) return;
     const myRating = parseInt(localStorage.getItem(courseRatingKey) || '0', 10);
+    /* نرسم الشريط فورًا (المتوسط «—» مؤقتًا) ثم نملأ الرقم لما يوصل — عشان الصفحة ما تتزحزحش وقت التحميل */
     let avgLabel = '—';
-    if (hakimSbReady()) {
-      const avg = await hakimSbRpc('get_course_rating', { p_course_id: pageId });
-      if (avg != null) avgLabel = (typeof avg === 'number' ? avg : parseFloat(avg)).toFixed(1);
-    }
     const starsHtml = [1, 2, 3, 4, 5].map(n => `
       <button type="button" class="star-btn ${n <= myRating ? 'filled' : ''}" data-star="${n}">
         <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
@@ -1389,6 +1386,13 @@ const HakimPlayer = (() => {
         renderCourseRatingWidget();
       });
     });
+    if (hakimSbReady()) {
+      try {
+        const avg = await hakimSbRpc('get_course_rating', { p_course_id: pageId });
+        const el = host.querySelector('.ep-avg');
+        if (el && avg != null) el.textContent = (typeof avg === 'number' ? avg : parseFloat(avg)).toFixed(1);
+      } catch (e) {}
+    }
   }
 
   const FAV_ICON = '<svg viewBox="0 0 24 24"><path d="M12 21s-6.5-4.35-9.5-8.5C.5 9 2 5.5 5.5 5c2-.3 3.6.7 4.5 2 .9-1.3 2.5-2.3 4.5-2 3.5.5 5 4 3 7.5C18.5 16.65 12 21 12 21z"/></svg>';
@@ -1804,7 +1808,7 @@ const HakimPlayer = (() => {
     renderSeasons(seasonEntries);
     renderWorkshops();
     refreshInfo();
-    await renderCourseRatingWidget();
+    renderCourseRatingWidget().catch(() => {});
 
     const back = document.getElementById('backToSelect'); if (back) back.addEventListener('click', backToSelection);
 
