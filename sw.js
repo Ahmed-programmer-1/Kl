@@ -1,7 +1,7 @@
 /* خدمة الكاش: الشبكة أولًا للصفحات (مع navigation preload لتسريع البدء)، ولو مفيش نت يرجّع آخر نسخة محفوظة من الصفحة، ولو الصفحة عمرها ما اتحمّلت يعرض offline.html */
-const CACHE = 'hakim-pages-v3';
-const IMG_CACHE = 'hakim-img-v1', IMG_MAX = 220;      /* صور من نفس الدومين: كاش أولًا + تحديث في الخلفية + تنظيف تلقائي */
-const ASSET_CACHE = 'hakim-assets-v1', ASSET_MAX = 220; /* ملفات الأكواد/التنسيق/الخطوط: الشبكة أولًا بمهلة قصيرة، ولو الشبكة بطيئة ينقذك الكاش */
+const CACHE = 'hakim-pages-mxu7n823';
+const IMG_CACHE = 'hakim-img-mxu7n823', IMG_MAX = 220;      /* صور من نفس الدومين: كاش أولًا + تحديث في الخلفية + تنظيف تلقائي */
+const ASSET_CACHE = 'hakim-assets-mxu7n823', ASSET_MAX = 220; /* ملفات الأكواد/التنسيق/الخطوط: الشبكة أولًا بمهلة قصيرة، ولو الشبكة بطيئة ينقذك الكاش */
 const NET_WAIT = 1500;                                  /* ms: لو الشبكة أبطأ من كده والكاش موجود → الكاش فورًا والتحديث بيكمل في الخلفية */
 const OFFLINE_URL = 'offline.html';
 const KEEP = [CACHE, IMG_CACHE, ASSET_CACHE];
